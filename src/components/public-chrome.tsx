@@ -1,0 +1,18 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { Logo } from "@/components/ui";
+
+const links = [{ href: "/", label: "Home" }, { href: "/routes", label: "Routes" }, { href: "/app/tickets", label: "Tickets" }, { href: "/about", label: "About" }];
+export function PublicHeader() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [pathname]);
+  return <header className="no-print sticky top-0 z-50 border-b border-white/10 bg-transit text-white shadow-sm"><div className="container-shell flex h-[76px] items-center justify-between"><Link href="/" aria-label="STTS home"><Logo light /></Link><nav className="hidden items-center gap-8 lg:flex" aria-label="Main navigation">{links.map((link) => <Link key={link.href} href={link.href} className={`relative py-2 text-[13px] font-semibold transition-colors ${pathname === link.href ? "text-white" : "text-white/70 hover:text-white"}`}>{link.label}{pathname === link.href && <span className="absolute inset-x-0 -bottom-[21px] h-[3px] bg-emerald" />}</Link>)}</nav><div className="hidden items-center gap-3 sm:flex"><Link href="/login" className="btn min-h-10 border border-white/35 px-5 text-white hover:bg-white/10">Log in</Link><Link href="/register" className="btn btn-primary min-h-10 px-5">Register <ArrowUpRight size={15} /></Link></div><button className="grid h-10 w-10 place-items-center rounded-md border border-white/20 lg:hidden" onClick={() => setOpen(!open)} aria-expanded={open} aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button></div>{open && <div className="modal-panel border-t border-white/10 bg-transit-dark px-5 py-5 lg:hidden"><nav className="container-shell flex flex-col gap-1">{links.map((link) => <Link key={link.href} href={link.href} className="rounded-md px-3 py-3 text-sm font-semibold text-white/85 hover:bg-white/10">{link.label}</Link>)}<div className="mt-3 grid grid-cols-2 gap-3 sm:hidden"><Link href="/login" className="btn border border-white/30">Log in</Link><Link href="/register" className="btn btn-primary">Register</Link></div></nav></div>}</header>;
+}
+
+export function PublicFooter() {
+  return <footer className="no-print bg-transit-dark text-white"><div className="container-shell grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]"><div><Logo light /><p className="mt-5 max-w-sm text-sm leading-6 text-white/60">A centralised electronic ticketing platform for metropolitan bus and rail services. Book, pay, travel and verify through one accountable system.</p></div><div><p className="eyebrow mb-4 text-white/45">Passengers</p><div className="flex flex-col gap-3 text-sm text-white/75"><Link href="/app/book">Book a journey</Link><Link href="/app/tickets">Access tickets</Link><Link href="/routes">Explore the network</Link><Link href="/register">Create an account</Link></div></div><div><p className="eyebrow mb-4 text-white/45">Verification</p><p className="text-sm leading-6 text-white/65">Inspectors validate tickets against PostgreSQL in real time. A camera or network failure never results in ticket acceptance.</p><Link href="/login" className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#63D5AA]">Staff sign in <ArrowUpRight size={14} /></Link></div></div><div className="border-t border-white/10"><div className="container-shell flex flex-col justify-between gap-2 py-5 text-[11px] text-white/45 sm:flex-row"><p>© {new Date().getFullYear()} Smart Transport Ticketing System</p><p>Academic demonstration software · Sample identities are not real persons</p></div></div></footer>;
+}

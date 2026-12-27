@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Next.js App Router and /api/v1 route handlers are served by the Next runtime.
+# Do not add a static SPA catch-all redirect.
